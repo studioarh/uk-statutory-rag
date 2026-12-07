@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uk-statutory-rag"
+version = "0.1.0"
+description = "Deterministic UK FCA statutory citation graph parser, layout-aware multi-page PDF/HTML table stitcher, temporal lookback parser, and verbatim citation verifier for RAG pipelines."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Abdul Rehman", email = "309017486+studioarh@users.noreply.github.com" },
+]
+keywords = [
+    "rag",
+    "legal-ai",
+    "regtech",
+    "fca",
+    "uk-law",
+    "statutory-parser",
+    "table-extraction",
+    "citation-verification",
+    "graph-rag",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Legal Industry",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+dependencies = [
+    "beautifulsoup4>=4.12",
+]
+
+[project.optional-dependencies]
+pdf = [
+    "pymupdf>=1.24",
+]
+dev = [
+    "pytest>=8.3",
+    "mypy>=1.11",
+    "ruff>=0.6",
+    "pymupdf>=1.24",
+]
+
+[project.urls]
+Homepage = "https://github.com/studioarh/uk-statutory-rag"
+Repository = "https://github.com/studioarh/uk-statutory-rag"
+Issues = "https://github.com/studioarh/uk-statutory-rag/issues"
+Benchmarks = "https://github.com/studioarh/regintel-benchmarks"
+Dataset = "https://huggingface.co/datasets/chapariaali/uk-fca-statutory-rag-benchmark-100"
+
+[project.scripts]
+uk-statutory-rag = "uk_statutory_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+uk_statutory_rag = ["py.typed"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+exclude = ["dist", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "UP042"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+explicit_package_bases = true
+namespace_packages = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["pymupdf.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
