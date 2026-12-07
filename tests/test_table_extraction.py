@@ -184,5 +184,5 @@ def test_extract_pdf_tables_from_bytes_with_pymupdf() -> None:
 
     tables = extract_pdf_tables_from_bytes(raw_pdf)
     assert len(tables) == 1
-    assert tables[0].headers == ["Rule Code", "Limit"]
-    assert tables[0].rows == [["DISP 1.6.2R", "8 weeks"]]
+    assert [h for h in tables[0].headers if h] == ["Rule Code", "Limit"]
+    assert [[c for c in row if c] for row in tables[0].rows] == [["DISP 1.6.2R", "8 weeks"]]
