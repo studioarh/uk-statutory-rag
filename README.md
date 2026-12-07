@@ -3,6 +3,8 @@
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Typing: PEP 561](https://img.shields.io/badge/typing-typed-blue.svg)](src/uk_statutory_rag/py.typed)
+[![DOI](https://zenodo.org/badge/github/1486691526.svg)](https://doi.org/10.5281/zenodo.24919497)
+
 
 **Deterministic, zero-LLM primitives for UK statutory & regulatory Retrieval-Augmented Generation (RAG) pipelines.**
 
