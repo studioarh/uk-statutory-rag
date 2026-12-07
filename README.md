@@ -131,7 +131,7 @@ uk-statutory-rag check-freshness --query "Updates in the last 30 days?" --publis
 
 ## Companion Benchmark Dataset & Empirical Results
 
-Evaluated on the companion 100-task stratified UK FCA benchmark dataset ([`chapariaali/uk-fca-statutory-rag-benchmark-100`](https://huggingface.co/datasets/chapariaali/uk-fca-statutory-rag-benchmark-100)):
+Evaluated on the companion 100-task stratified UK FCA benchmark dataset ([`studioarh/uk-fca-statutory-rag-benchmark-100`](https://huggingface.co/datasets/studioarh/uk-fca-statutory-rag-benchmark-100)):
 
 | Metric | Vector Baseline | 2-Way Hybrid RRF | 3-Way Statutory Graph-RRF + Substring Gate |
 | :--- | :---: | :---: | :---: |
