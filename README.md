@@ -1,12 +1,12 @@
 # `uk-statutory-rag`
 
+[![PyPI version](https://img.shields.io/pypi/v/uk-statutory-rag.svg)](https://pypi.org/project/uk-statutory-rag/)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Typing: PEP 561](https://img.shields.io/badge/typing-typed-blue.svg)](src/uk_statutory_rag/py.typed)
-[![DOI](https://zenodo.org/badge/github/1486691526.svg)](https://doi.org/10.5281/zenodo.24919497)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24919497.svg)](https://doi.org/10.5281/zenodo.24919497)
 
-
-**Deterministic, zero-LLM primitives for UK statutory & regulatory Retrieval-Augmented Generation (RAG) pipelines.**
+**Deterministic, zero-LLM primitives and Model Context Protocol (MCP) server for UK statutory & regulatory Retrieval-Augmented Generation (RAG) pipelines.**
 
 Extracted from the **RegIntel** evaluation and architecture stack ([`studioarh/regintel-benchmarks`](https://github.com/studioarh/regintel-benchmarks)), `uk-statutory-rag` provides four production-tested building blocks for LegalTech, Governance, Risk, and Compliance (GRC), and UK Financial Conduct Authority (FCA) Handbook workflows:
 
@@ -25,6 +25,12 @@ pip install uk-statutory-rag
 
 # Include PyMuPDF support for multi-page PDF table extraction
 pip install "uk-statutory-rag[pdf]"
+
+# Include the Model Context Protocol (MCP) server
+pip install "uk-statutory-rag[mcp]"
+
+# Install both PDF + MCP support
+pip install "uk-statutory-rag[all]"
 ```
 
 ---
@@ -127,13 +133,58 @@ uk-statutory-rag extract-tables --file schedule.html --format json
 
 # Inspect temporal lookback window and check document freshness
 uk-statutory-rag check-freshness --query "Updates in the last 30 days?" --published-at 2026-11-25
+
+# Start the Model Context Protocol (MCP) server over stdio
+uk-statutory-rag mcp --transport stdio
 ```
+
+---
+
+## Model Context Protocol (MCP) Server
+
+Expose all four deterministic UK FCA regulatory primitives as read-only, idempotent MCP tools (`read_only_hint=True`, `open_world_hint=False`) for **Claude Desktop**, **Cursor**, **Antigravity**, **Windsurf**, or any MCP-compatible agent gateway.
+
+### Zero-Install Execution with `uvx`
+
+```bash
+uvx --from "uk-statutory-rag[mcp]" uk-statutory-rag-mcp
+```
+
+Or with PDF table extraction enabled:
+
+```bash
+uvx --from "uk-statutory-rag[all]" uk-statutory-rag-mcp
+```
+
+### Claude Desktop / Cursor / Antigravity `mcpServers` Config
+
+```json
+{
+  "mcpServers": {
+    "uk-statutory-rag": {
+      "command": "uvx",
+      "args": ["--from", "uk-statutory-rag[all]", "uk-statutory-rag-mcp"]
+    }
+  }
+}
+```
+
+### Exposed MCP Tools & Resources
+
+| Primitive | Type | What It Does |
+| :--- | :--- | :--- |
+| `parse_uk_statutory_citations` | Tool (read-only) | Extracts canonical FCA rule codes across 33 sourcebooks + classifies `amends` / `supersedes` / `exempts` / `references` graph edges |
+| `verify_statutory_citations` | Tool (read-only) | Verifies `(chunk_id, excerpt)` citations verbatim against retrieved source chunks |
+| `extract_regulatory_html_tables` | Tool (read-only) | Reconstructs HTML regulatory tables (`rowspan`/`colspan`) into `[REGULATORY TABLE]` Markdown + JSON |
+| `extract_regulatory_pdf_tables` | Tool (read-only) | Decodes base64 PDFs and stitches multi-page continuation headers (`uk-statutory-rag[pdf]`) |
+| `parse_statutory_temporal_window` | Tool (read-only) | Parses natural-language UK lookback windows, strips temporal clauses, and checks publication freshness |
+| `fca://sourcebooks` | Resource (`application/json`) | Returns the canonical list of 33 supported UK FCA Handbook sourcebooks |
 
 ---
 
 ## Companion Benchmark Dataset & Empirical Results
 
-Evaluated on the companion 100-task stratified UK FCA benchmark dataset ([`studioarh/uk-fca-statutory-rag-benchmark-100`](https://huggingface.co/datasets/studioarh/uk-fca-statutory-rag-benchmark-100)):
+Evaluated on the companion 100-task stratified UK FCA benchmark dataset ([`studioarh/uk-fca-statutory-rag-benchmark-100`](https://huggingface.co/datasets/studioarh/uk-fca-statutory-rag-benchmark-100), DOI: [`10.57967/hf/12222`](https://doi.org/10.57967/hf/12222)):
 
 | Metric | Vector Baseline | 2-Way Hybrid RRF | 3-Way Statutory Graph-RRF + Substring Gate |
 | :--- | :---: | :---: | :---: |
@@ -151,9 +202,10 @@ Released under the **MIT License** (see [LICENSE](LICENSE)).
 ```bibtex
 @software{rehman2026ukstatutoryrag,
   author       = {Rehman, Abdul},
-  title        = {uk-statutory-rag: Deterministic UK FCA Statutory Parsing, Table Stitching, Temporal Freshness and Citation Verification},
+  title        = {uk-statutory-rag: Deterministic UK FCA Statutory Parsing, Table Stitching, Temporal Freshness, Citation Verification and MCP Server},
   year         = {2026},
-  version      = {0.1.0},
+  version      = {0.2.0},
+  doi          = {10.5281/zenodo.24919497},
   url          = {https://github.com/studioarh/uk-statutory-rag}
 }
 ```

@@ -29,7 +29,7 @@ from uk_statutory_rag.table_extraction import (
     parse_table_metadata_from_chunk_text,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",

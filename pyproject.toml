@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uk-statutory-rag"
-version = "0.1.0"
-description = "Deterministic UK FCA statutory citation graph parser, layout-aware multi-page PDF/HTML table stitcher, temporal lookback parser, and verbatim citation verifier for RAG pipelines."
+version = "0.2.0"
+description = "Deterministic UK FCA statutory citation graph parser, layout-aware multi-page PDF/HTML table stitcher, temporal lookback parser, verbatim citation verifier, and MCP server for RAG pipelines."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -23,6 +23,8 @@ keywords = [
     "table-extraction",
     "citation-verification",
     "graph-rag",
+    "mcp",
+    "model-context-protocol",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -45,11 +47,19 @@ dependencies = [
 pdf = [
     "pymupdf>=1.24",
 ]
+mcp = [
+    "mcp>=2.0,<3.0",
+]
+all = [
+    "pymupdf>=1.24",
+    "mcp>=2.0,<3.0",
+]
 dev = [
     "pytest>=8.3",
     "mypy>=1.11",
     "ruff>=0.6",
     "pymupdf>=1.24",
+    "mcp>=2.0,<3.0",
 ]
 
 [project.urls]
@@ -61,6 +71,7 @@ Dataset = "https://huggingface.co/datasets/studioarh/uk-fca-statutory-rag-benchm
 
 [project.scripts]
 uk-statutory-rag = "uk_statutory_rag.cli:main"
+uk-statutory-rag-mcp = "uk_statutory_rag.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "uk-statutory-rag: Deterministic UK FCA Statutory Parsing, Table Stitching, Temporal Freshness & Citation Verification"
 message: "If you use this software in academic research, benchmarks, or production regulatory RAG systems, please cite it using the metadata below."
 type: software
-version: "0.1.0"
-date-released: "2026-12-07"
+version: "0.2.0"
+date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/studioarh/uk-statutory-rag"
 url: "https://github.com/studioarh/uk-statutory-rag"
@@ -18,4 +18,5 @@ keywords:
   - citation-verification
   - table-extraction
   - regulatory-intelligence
-doi: "10.5281/zenodo.24919498"
+  - model-context-protocol
+doi: "10.5281/zenodo.24919497"

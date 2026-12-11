@@ -138,6 +138,12 @@ def _cmd_check_freshness(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_mcp(args: argparse.Namespace) -> int:
+    from uk_statutory_rag.mcp_server import main as mcp_main
+
+    return mcp_main(["--transport", str(args.transport)])
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="uk-statutory-rag",
@@ -188,6 +194,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="Default staleness threshold when query has no explicit window.",
     )
     fresh_p.set_defaults(func=_cmd_check_freshness)
+
+    mcp_p = subparsers.add_parser("mcp", help="Start the Model Context Protocol (MCP) server.")
+    mcp_p.add_argument(
+        "--transport",
+        choices=("stdio", "sse", "streamable-http"),
+        default="stdio",
+        help="MCP transport protocol to serve (default: stdio).",
+    )
+    mcp_p.set_defaults(func=_cmd_mcp)
 
     return parser
 
