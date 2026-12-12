@@ -8,6 +8,10 @@
 
 **Deterministic, zero-LLM primitives and Model Context Protocol (MCP) server for UK statutory & regulatory Retrieval-Augmented Generation (RAG) pipelines.**
 
+<p align="center">
+  <img src="docs/demo.gif" alt="uk-statutory-rag MCP server parsing FCA statutory graph edges and catching an unverified citation in VS Code" width="860" />
+</p>
+
 Extracted from the **RegIntel** evaluation and architecture stack ([`studioarh/regintel-benchmarks`](https://github.com/studioarh/regintel-benchmarks)), `uk-statutory-rag` provides four production-tested building blocks for LegalTech, Governance, Risk, and Compliance (GRC), and UK Financial Conduct Authority (FCA) Handbook workflows:
 
 1. **Statutory Cross-Reference Graph Parser (`statutory_parser`):** Recognizes all **33 FCA Handbook sourcebooks** (`PRIN`, `SYSC`, `DISP`, `ESG`, `MAR`, `SUP`, `CONC`, `MCOB`, `COBS`, `MIFIDPRU`, etc.), extracts canonical primary rule codes, and classifies cross-references (`AMENDS`, `SUPERSEDES`, `EXEMPTS`, `REFERENCES`) via clause-bounded verb windows—zero LLM tokens spent at ingestion time.
@@ -144,16 +148,36 @@ uk-statutory-rag mcp --transport stdio
 
 Expose all four deterministic UK FCA regulatory primitives as read-only, idempotent MCP tools (`read_only_hint=True`, `open_world_hint=False`) for **Claude Desktop**, **Cursor**, **Antigravity**, **Windsurf**, or any MCP-compatible agent gateway.
 
+### One-Line Install in Claude Code
+
+```bash
+claude mcp add --transport stdio uk-statutory-rag -- uvx --from "uk-statutory-rag[mcp]" uk-statutory-rag-mcp
+```
+
 ### Zero-Install Execution with `uvx`
 
 ```bash
 uvx --from "uk-statutory-rag[mcp]" uk-statutory-rag-mcp
 ```
 
-Or with PDF table extraction enabled:
+Or with PDF table extraction enabled (pin `pymupdf<2` on macOS/Python 3.14 if source builds fail on `pymupdf 2.2`):
 
 ```bash
-uvx --from "uk-statutory-rag[all]" uk-statutory-rag-mcp
+uvx --with "pymupdf<2" --from "uk-statutory-rag[mcp]" uk-statutory-rag-mcp
+```
+
+### VS Code (`MCP: Open User Configuration` or `.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "uk-statutory-rag": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "uk-statutory-rag[mcp]", "uk-statutory-rag-mcp"]
+    }
+  }
+}
 ```
 
 ### Claude Desktop / Cursor / Antigravity `mcpServers` Config
@@ -163,7 +187,7 @@ uvx --from "uk-statutory-rag[all]" uk-statutory-rag-mcp
   "mcpServers": {
     "uk-statutory-rag": {
       "command": "uvx",
-      "args": ["--from", "uk-statutory-rag[all]", "uk-statutory-rag-mcp"]
+      "args": ["--from", "uk-statutory-rag[mcp]", "uk-statutory-rag-mcp"]
     }
   }
 }
